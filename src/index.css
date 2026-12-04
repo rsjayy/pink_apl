@@ -26,7 +26,7 @@
   --animate-drift: drift 24s linear infinite;
   --animate-slow-spin: slow-spin 60s linear infinite;
   --animate-cat-rise: cat-rise 3s ease-out both;
-  --animate-heartbeat: heartbeat 1.2s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
   --animate-fade-in: fade-in 0.4s ease-out both;
 
   /* Animates `translate`, not `transform`, so hover:scale / hover:rotate
@@ -63,10 +63,10 @@
     }
     10%,
     30% {
-      scale: 1.25;
+      scale: 1.1;
     }
     20% {
-      scale: 1.05;
+      scale: 1.03;
     }
   }
 
