@@ -26,6 +26,8 @@
   --animate-drift: drift 24s linear infinite;
   --animate-slow-spin: slow-spin 60s linear infinite;
   --animate-cat-rise: cat-rise 3s ease-out both;
+  --animate-heartbeat: heartbeat 1.2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.4s ease-out both;
 
   /* Animates `translate`, not `transform`, so hover:scale / hover:rotate
      still work on the same element. */
@@ -49,6 +51,28 @@
   @keyframes slow-spin {
     to {
       rotate: 360deg;
+    }
+  }
+
+  /* Two quick beats, then a rest, like a pulse on a hospital monitor. */
+  @keyframes heartbeat {
+    0%,
+    40%,
+    100% {
+      scale: 1;
+    }
+    10%,
+    30% {
+      scale: 1.25;
+    }
+    20% {
+      scale: 1.05;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
     }
   }
 
