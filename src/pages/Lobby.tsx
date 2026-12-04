@@ -42,14 +42,14 @@ export default function Lobby() {
             <Link
               key={i}
               to={PAGES[item.page].path}
-              className="relative flex h-16 items-center rounded-xl border-4 border-hotpink bg-white/70 pr-12 pl-4 font-display text-xl transition-colors hover:bg-white stage:h-20 stage:pr-20 stage:pl-8 stage:text-3xl"
+              className="group relative flex h-16 items-center rounded-xl border-4 border-hotpink bg-white/70 pr-12 pl-4 font-display text-xl transition duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-white active:bg-white motion-safe:active:scale-[0.97] stage:h-20 stage:pr-20 stage:pl-8 stage:text-3xl"
             >
               {item.label}
               <img
                 src={lobby.menuIcons[item.page]}
                 alt=""
                 // Centred with my-auto, not translate: the float animation owns translate.
-                className="absolute inset-y-0 right-1 my-auto size-12 rounded-lg object-cover drop-shadow-md motion-safe:animate-float stage:-right-6 stage:size-20"
+                className="absolute inset-y-0 right-1 my-auto size-12 rounded-lg object-cover drop-shadow-md transition-[rotate,scale] duration-200 motion-safe:animate-float motion-safe:group-active:scale-110 motion-safe:group-active:-rotate-8 stage:-right-6 stage:size-20"
                 // Start each icon at a different point so they don't bob in unison.
                 style={{ animationDelay: `${-i * 1.25}s` }}
               />
