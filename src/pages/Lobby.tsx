@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BBCode } from '../components/BBCode'
+import { FallingPetals } from '../components/FallingPetals'
 import { HomeApple } from '../components/HomeLinks'
 import { PeekingCat, RoamingCat } from '../components/LobbyCat'
 import { Stage } from '../components/Stage'
@@ -14,8 +15,9 @@ export default function Lobby() {
 
   return (
     <Stage>
+      <FallingPetals layer="lobby" />
       {/* Phones: banner, welcome box, nav stacked. Stage: nav down the left. */}
-      <div className="flex flex-col gap-6 stage:grid stage:h-full stage:grid-cols-[17rem_1fr] stage:grid-rows-[auto_1fr] stage:gap-x-10 stage:p-10 stage:pr-24">
+      <div className="relative flex flex-col gap-6 stage:grid stage:h-full stage:grid-cols-[17rem_1fr] stage:grid-rows-[auto_1fr] stage:gap-x-10 stage:p-10 stage:pr-24">
         <div className="relative overflow-hidden rounded-2xl stage:col-start-2 stage:row-start-1">
           <img
             src={lobby.banner}

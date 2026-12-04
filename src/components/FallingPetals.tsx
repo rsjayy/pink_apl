@@ -25,7 +25,7 @@ interface LayerOptions {
   opacity: [number, number]
 }
 
-const LAYERS: Record<'back' | 'front', LayerOptions> = {
+const LAYERS: Record<'back' | 'front' | 'lobby', LayerOptions> = {
   back: {
     areaPerPetal: 22000,
     fewest: 14,
@@ -45,6 +45,17 @@ const LAYERS: Record<'back' | 'front', LayerOptions> = {
     sway: 28,
     blur: [9, 8],
     opacity: [0.55, 0.65],
+  },
+  // A light sprinkle for the lobby, which has no art behind it to hide busy petals.
+  lobby: {
+    areaPerPetal: 45000,
+    fewest: 6,
+    most: 22,
+    size: [8, 15],
+    fallSpeed: [20, 40],
+    sway: 16,
+    blur: [6, 2.5],
+    opacity: [0.4, 0.75],
   },
 }
 
@@ -84,7 +95,7 @@ interface Petal {
 }
 // #endregion
 
-export function FallingPetals({ layer }: { layer: 'back' | 'front' }) {
+export function FallingPetals({ layer }: { layer: keyof typeof LAYERS }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
