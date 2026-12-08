@@ -42,7 +42,12 @@ export function Stage({ children }: { children: ReactNode }) {
   const scale = useFitScale(isStage)
 
   if (!isStage) {
-    return <div className={`${CARD} min-h-dvh px-4 pt-6 pb-28`}>{children}</div>
+    return (
+      // isolate lets a page's -z-10 layers sit behind its content but still above the card's pink.
+      <div className={`${CARD} isolate min-h-dvh px-4 pt-6 pb-28`}>
+        {children}
+      </div>
+    )
   }
 
   return (

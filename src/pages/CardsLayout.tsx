@@ -23,6 +23,13 @@ export function CardsLayout({
 
   return (
     <Stage>
+      {/* Phones only: the desktop's sliding crosses, fading out down the top half of the screen. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[50dvh] overflow-hidden [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-35 stage:hidden"
+      >
+        <div className="absolute -inset-24 bg-crosses motion-safe:animate-drift" />
+      </div>
       <div className="flex flex-col gap-8 stage:h-full stage:p-10">
         <PageTitle icon={icon}>{title}</PageTitle>
         {subtitle && (
